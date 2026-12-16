@@ -1012,9 +1012,10 @@ function App() {
       </div>
 
       <footer>
-        <span>♥ DICE BASE BATTLE</span>
-        <span>BUILT FOR THE LOVE OF THE GAME</span>
-        <span>© {new Date().getFullYear()}</span>
+         <p>
+          Copyright © 2027 by <span>Shumail Rahat Khan</span>
+          <b> || </b> All Rights Reserved.
+          </p>
       </footer>
 
       {showRules && (

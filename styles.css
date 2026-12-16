@@ -1605,3 +1605,53 @@ footer {
 .winner-overlay {
   overflow-y: auto;
 }
+
+
+/* PREMIUM FOOTER */
+.site-footer {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid rgba(182, 255, 114, 0.18);
+  background: linear-gradient(90deg, #071713, #10271f, #071713);
+  margin-top: auto;
+}
+
+.site-footer p {
+  margin: 0;
+  color: #91a99d;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.site-footer span {
+  color: #b6ff72;
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.site-footer span:hover {
+  color: #ffffff;
+}
+
+.site-footer b {
+  color: #ff5265;
+}
+
+@media (max-width: 480px) {
+  .site-footer {
+    min-height: 42px;
+    padding: 10px 5px;
+  }
+
+  .site-footer p {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
