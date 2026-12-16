@@ -1011,12 +1011,13 @@ function App() {
         </aside>
       </div>
 
-      <footer>
-         <p>
-          Copyright © 2027 by <span>Shumail Rahat Khan</span>
-          <b> || </b> All Rights Reserved.
-          </p>
-      </footer>
+<footer className="site-footer">
+  <p>
+    Copyright © 2027 by <span>Shumail Rahat Khan</span>
+    <b> || </b> All Rights Reserved.
+  </p>
+</footer>
+
 
       {showRules && (
         <div
