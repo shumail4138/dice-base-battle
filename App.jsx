@@ -1011,13 +1011,11 @@ function App() {
         </aside>
       </div>
 
-<footer className="site-footer">
-  <p>
-    Copyright © 2027 by <span>Shumail Rahat Khan</span>
-    <b> || </b> All Rights Reserved.
-  </p>
-</footer>
-
+      <footer>
+        <span>♥ DICE BASE BATTLE</span>
+        <span>BUILT FOR THE LOVE OF THE GAME</span>
+        <span>© {new Date().getFullYear()} By Shumail Rahat Khan</span>
+      </footer>
 
       {showRules && (
         <div

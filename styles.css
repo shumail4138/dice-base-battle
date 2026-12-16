@@ -23,11 +23,16 @@ html, body, #root {
   min-height: 100%;
 }
 
+html {
+  height: auto;
+}
+
 body {
   background: radial-gradient(ellipse at 50% -20%, #173b2d 0, transparent 50%), var(--bg);
   color: var(--white);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
+  overflow-y: auto;
 }
 
 button {
@@ -44,10 +49,12 @@ button:disabled {
   width: 100%;
   max-width: 1600px;
   min-height: 100vh;
+  height: auto;
   margin: auto;
   padding: 0 28px;
   display: flex;
   flex-direction: column;
+  overflow: visible;
 }
 
 .topbar {
@@ -961,9 +968,17 @@ button:disabled {
   margin-left: auto;
 }
 
+/* MATCH HISTORY */
 .history-card {
-  flex: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 100%;
   min-height: 120px;
+  height: auto;
+  max-height: none;
+  overflow: visible !important;
+  padding: 13px;
 }
 
 .empty-history {
@@ -973,19 +988,32 @@ button:disabled {
 }
 
 .history-list {
-  margin-top: 10px;
-  max-height: 180px;
-  overflow: auto;
+  display: block;
+  flex: none;
+  width: 100%;
+  min-height: 0;
+  height: auto;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+.previous-records {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  overflow: visible !important;
 }
 
 .history-row {
   display: grid;
-  grid-template-columns: 55px 1fr 48px;
+  grid-template-columns: 55px minmax(0, 1fr) 55px;
   gap: 6px;
   padding: 7px 0;
   border-bottom: 1px solid #ffffff0b;
   font-size: 9px;
   align-items: start;
+  overflow-wrap: anywhere;
 }
 
 .history-team {
@@ -1019,7 +1047,7 @@ button:disabled {
 }
 
 footer {
-  height: 35px;
+  min-height: 35px;
   flex-shrink: 0;
   border-top: 1px solid var(--line);
   display: flex;
@@ -1172,34 +1200,43 @@ footer {
   color: var(--blue);
 }
 
-/* DESKTOP FULL SCREEN */
+/* DESKTOP */
 @media (min-width: 1051px) and (min-height: 650px) {
   body {
-    height: 100vh;
-    overflow: hidden;
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
   }
 
   #root,
   .app-shell {
-    height: 100vh;
-    min-height: 0;
+    height: auto;
+    min-height: 100vh;
   }
 
   .main-grid {
-    overflow: hidden;
+    flex: none;
+    min-height: 0;
+    overflow: visible !important;
   }
 
   .main-column,
   .side-column {
-    overflow: hidden;
+    min-height: 0;
+    overflow: visible !important;
+  }
+
+  .side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 
   .history-card {
-    overflow: hidden;
-  }
-
-  .history-list {
-    max-height: 20vh;
+    display: flex !important;
+    flex: 0 0 auto;
+    min-height: 120px;
   }
 }
 
@@ -1227,7 +1264,13 @@ footer {
   }
 
   .history-card {
-    display: none;
+    display: flex !important;
+  }
+
+  .main-grid,
+  .main-column,
+  .side-column {
+    overflow: visible !important;
   }
 }
 
@@ -1239,16 +1282,21 @@ footer {
 
   .main-grid {
     grid-template-columns: 1fr;
+    flex: none;
+    overflow: visible;
   }
 
   .side-column {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    overflow: visible;
   }
 
   .history-card {
-    min-height: 100%;
+    display: flex !important;
+    min-height: 120px;
   }
 
   .hero {
@@ -1256,6 +1304,8 @@ footer {
   }
 
   body {
+    height: auto;
+    overflow-x: hidden;
     overflow-y: auto;
   }
 }
@@ -1281,15 +1331,23 @@ footer {
 
   .hero p,
   .hero-art,
-  .season-label,
-  footer,
-  .history-card {
+  .season-label {
     display: none;
+  }
+
+  footer {
+    display: flex;
+  }
+
+  .history-card {
+    display: flex !important;
   }
 
   .main-grid {
     grid-template-columns: minmax(0, 1.6fr) minmax(220px, .8fr);
+    flex: none;
     gap: 8px;
+    overflow: visible;
   }
 
   .field {
@@ -1299,6 +1357,8 @@ footer {
 
   .side-column {
     display: flex;
+    flex-direction: column;
+    overflow: visible;
   }
 
   .team-panel {
@@ -1316,11 +1376,18 @@ footer {
   .glass-box {
     height: 55px;
   }
+
+  body {
+    height: auto;
+    overflow-y: auto;
+  }
 }
 
 /* MOBILE PORTRAIT */
 @media (max-width: 700px) and (orientation: portrait) {
   body {
+    height: auto;
+    overflow-x: hidden;
     overflow-y: auto;
   }
 
@@ -1370,8 +1437,10 @@ footer {
   .main-grid {
     display: flex;
     flex-direction: column;
+    flex: none;
     gap: 8px;
     padding-bottom: 8px;
+    overflow: visible;
   }
 
   .main-column {
@@ -1506,7 +1575,9 @@ footer {
   }
 
   .side-column {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .control-card {
@@ -1538,11 +1609,20 @@ footer {
   }
 
   .history-card {
-    display: none;
+    display: flex !important;
+    flex: 0 0 auto;
+    min-height: 120px;
+    padding: 10px;
+    width: 100%;
+  }
+
+  .history-list {
+    overflow: visible !important;
+    max-height: none !important;
   }
 
   footer {
-    height: 30px;
+    min-height: 30px;
     font-size: 7px;
   }
 
@@ -1594,6 +1674,16 @@ footer {
   .score-details b {
     font-size: 7px;
   }
+
+  .history-row {
+    grid-template-columns: 42px minmax(0, 1fr) 48px;
+    gap: 4px;
+    font-size: 8px;
+  }
+
+  .history-row time {
+    font-size: 7px;
+  }
 }
 
 /* GAME RULES MODAL */
@@ -1606,52 +1696,3 @@ footer {
   overflow-y: auto;
 }
 
-
-/* FOOTER FIX */
-footer.site-footer {
-  width: 100%;
-  min-height: 48px;
-  height: auto;
-  flex-shrink: 0;
-  margin-top: auto;
-  padding: 12px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  border-top: 1px solid rgba(182, 255, 114, 0.2);
-  background: linear-gradient(90deg, #071713, #10271f, #071713);
-}
-
-footer.site-footer p {
-  margin: 0;
-  color: #91a99d;
-  font-size: 11px;
-  letter-spacing: .5px;
-}
-
-footer.site-footer span {
-  color: #b6ff72;
-  font-weight: 800;
-}
-
-footer.site-footer b {
-  color: #ff5265;
-}
-
-
-@media (min-width: 1051px) {
-  .side-column {
-    min-height: 0;
-  }
-
-  .history-card {
-    min-height: 0;
-    overflow-y: auto;
-  }
-
-  .history-list {
-    max-height: 180px;
-    overflow-y: auto;
-  }
-}
